@@ -1,9 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Chart, registerables } from "https://esm.sh/chart.js@4.4.1";
 Chart.register(...registerables);
-
-// ─── Data ───────────────────────────────────────────────────────────────────
-
 const COURSES = [
   { emoji: "🐍", name: "Python Avancé & Data Science", instructor: "Dr. Martin", lessons: 42, progress: 85, color: "#534AB7", bg: "#EEEDFE" },
   { emoji: "🎨", name: "UI/UX Design Moderne", instructor: "Sarah Leroux", lessons: 28, progress: 62, color: "#1D9E75", bg: "#E1F5EE" },
@@ -49,9 +46,6 @@ const NAV = [
 
 const CAL_EVENTS = new Set([3, 5, 7, 11, 13, 17, 21, 25, 31]);
 const TODAY = 13;
-
-// ─── Sub-components ──────────────────────────────────────────────────────────
-
 function MetricCard({ iconBg, iconColor, label, value, badge, badgeUp }) {
   return (
     <div className="bg-white border border-gray-100 rounded-xl p-4" style={{ border: "0.5px solid rgba(0,0,0,0.08)" }}>
@@ -164,9 +158,6 @@ function CalendarCell({ day, hasEvent, isToday, empty }) {
     </div>
   );
 }
-
-// ─── Charts ──────────────────────────────────────────────────────────────────
-
 function ActivityChart() {
   const ref = useRef(null);
   useEffect(() => {
@@ -226,12 +217,8 @@ function QuizChart() {
   }, []);
   return <canvas ref={ref} />;
 }
-
-// ─── Calendar ────────────────────────────────────────────────────────────────
-
 function Calendar() {
   const days = ["L","M","M","J","V","S","D"];
-  // March 2026 starts on Sunday → offset = 6 (Mon-based grid)
   const offset = 6;
   const total = 31;
   const cells = [];
@@ -259,9 +246,6 @@ function Calendar() {
     </div>
   );
 }
-
-// ─── Sidebar ─────────────────────────────────────────────────────────────────
-
 function Sidebar({ activeTab, setActiveTab }) {
   const main = NAV.slice(0, 4);
   const secondary = NAV.slice(4);
@@ -279,8 +263,6 @@ function Sidebar({ activeTab, setActiveTab }) {
           </div>
         </div>
       </div>
-
-      {/* Nav */}
       <div className="flex flex-col gap-0.5 px-2">
         <p className="text-xs font-medium text-gray-400 px-2 pt-2 pb-1 uppercase tracking-wider">Navigation</p>
         {main.map(({ id, label }) => (
@@ -306,8 +288,6 @@ function Sidebar({ activeTab, setActiveTab }) {
           </button>
         ))}
       </div>
-
-      {/* User */}
       <div className="mt-auto px-4 py-3 border-t" style={{ borderColor: "rgba(0,0,0,0.08)" }}>
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium flex-shrink-0"
@@ -321,25 +301,17 @@ function Sidebar({ activeTab, setActiveTab }) {
     </aside>
   );
 }
-
-// ─── Main Dashboard ───────────────────────────────────────────────────────────
-
 export default function Dashboard() {
   const [activeTab, setActiveTab] = useState("dashboard");
-
   return (
     <div className="flex h-screen bg-gray-50 overflow-hidden font-sans">
-      {/* Sidebar — fixed width */}
       <div className="w-52 flex-shrink-0 h-full">
         <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
       </div>
-
-      {/* Main area */}
       <div className="flex-1 flex flex-col overflow-hidden">
-        {/* Topbar */}
         <header className="bg-white border-b flex items-center justify-between px-6 py-3 flex-shrink-0" style={{ borderColor: "rgba(0,0,0,0.08)" }}>
           <div>
-            <div className="text-base font-medium text-gray-900">Bonjour, Sophie 👋</div>
+            <div className="text-base font-medium text-gray-900">Bonjour Chez Etudiant</div>
             <div className="text-xs text-gray-400">Vendredi 13 mars 2026 · Continuez là où vous en étiez</div>
           </div>
           <div className="flex items-center gap-3">
@@ -353,11 +325,7 @@ export default function Dashboard() {
             </div>
           </div>
         </header>
-
-        {/* Scrollable content */}
         <main className="flex-1 overflow-auto p-6 flex flex-col gap-5">
-
-          {/* Certificate banner */}
           <div className="rounded-xl p-4 flex items-center gap-4" style={{ background: "linear-gradient(135deg, #534AB7 0%, #7F77DD 100%)" }}>
             <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: "rgba(255,255,255,0.15)" }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" fill="rgba(255,255,255,0.9)"/></svg>
@@ -370,16 +338,12 @@ export default function Dashboard() {
               Continuer le cours →
             </button>
           </div>
-
-          {/* Metrics */}
           <div className="grid grid-cols-4 gap-3">
             <MetricCard iconBg="#EEEDFE" iconColor="#534AB7" label="Cours en cours" value="5" badge="↑ +1 ce mois" badgeUp />
             <MetricCard iconBg="#E1F5EE" iconColor="#1D9E75" label="Heures d'étude" value="48h" badge="↑ +6h cette semaine" badgeUp />
             <MetricCard iconBg="#FAEEDA" iconColor="#BA7517" label="Score moyen quiz" value="87%" badge="↑ +4% ce mois" badgeUp />
             <MetricCard iconBg="#FAECE7" iconColor="#D85A30" label="Certificats obtenus" value="3" badge="+1 ce trimestre" badgeUp />
           </div>
-
-          {/* Activity chart + Calendar */}
           <div className="grid gap-4" style={{ gridTemplateColumns: "2fr 1fr" }}>
             <div className="bg-white rounded-xl p-4" style={{ border: "0.5px solid rgba(0,0,0,0.08)" }}>
               <div className="flex justify-between items-center mb-3">
@@ -396,8 +360,6 @@ export default function Dashboard() {
               <Calendar />
             </div>
           </div>
-
-          {/* Courses + Skills */}
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-white rounded-xl p-4" style={{ border: "0.5px solid rgba(0,0,0,0.08)" }}>
               <div className="flex justify-between items-center mb-2">
@@ -418,8 +380,6 @@ export default function Dashboard() {
               <div style={{ position: "relative", height: 100 }}><QuizChart /></div>
             </div>
           </div>
-
-          {/* Lessons + Activity */}
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-white rounded-xl p-4" style={{ border: "0.5px solid rgba(0,0,0,0.08)" }}>
               <p className="text-sm font-medium text-gray-800 mb-2">Prochaines leçons — Python Avancé</p>

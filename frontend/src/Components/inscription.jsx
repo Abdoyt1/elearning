@@ -4,7 +4,6 @@ import { useNavigate, Link } from 'react-router-dom';
 export default function Register() {
   const [formData, setFormData] = useState({ nom: '', prenom: '', email: '', password: '', date: '' });
   const navigate = useNavigate();
-
   const handleRegister = async (e) => {
     e.preventDefault();
     const res = await fetch('http://localhost:5000/register', {
@@ -17,7 +16,6 @@ export default function Register() {
       navigate('/');
     }
   };
-
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
       <div className="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">

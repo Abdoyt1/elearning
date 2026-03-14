@@ -25,11 +25,6 @@ export default function VoirCours() {
             className="p-1 rounded-[5px] w-[250px] py-3 rounded-xl border font-[Jost] text-sm bg-gray-80 dark:bg-[#0f172a] dark:text-white placeholder-gray-400 outline-none transition-all"
             onChange={(e) => setRech(e.target.value)}
           />
-          <div className="flex gap-[35px] font-[Jost]">
-            <Link to='/add' className="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-[Jost] text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-md w-[150px] text-center">Ajouter un cours</Link>
-            <Link to='/delete' className="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-[Jost] text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-md w-[150px] text-center">Supprimer un cours</Link>
-            <Link to='/update' className=" flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-[Jost] text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-md w-[150px] text-center">Modifier un cours</Link>
-          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">

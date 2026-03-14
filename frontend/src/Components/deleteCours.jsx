@@ -15,7 +15,6 @@ export default function SupprimerCours() {
     axios.get("http://localhost:5000/cours").then((rep) => setListCours(rep.data));
   }, []);
 
-  // Chercher le cours correspondant au titre saisi
   const coursTrouve = listCours.find(
     (c) => c.titre?.toLowerCase() === titreCherche.toLowerCase()
   );
